@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scenic Sign Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 antialiased">
+
+  <!-- Header -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <!-- Left: Logo -->
+     <a href="#" class="flex items-center gap-3 shrink-0">
+  <img 
+    src="images/Frame 1 (1).png" 
+    class="h-12 w-16 md:h-20 md:w-40" 
+    alt="logo"
+  />
+</a>
+
+      <!-- Center: Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a class="text-gray-800 hover:text-black font-medium" href="index.html">Home</a>
+        <a class="text-gray-800 hover:text-black font-medium" href="pricing.html">Pricing</a>
+        <a class="text-gray-800 hover:text-black font-medium" href="Event.html">Register</a>
+       
+      </nav>
+
+      <!-- Right: Actions -->
+      <div class="flex items-center gap-1 sm:gap-3">
+        <!-- Add (+) with dropdown -->
+        <div class="relative">
+          <button id="addMenuBtn"
+                  class="h-10 w-10 flex items-center justify-center rounded-full hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-600"
+                  aria-label="More"
+                  aria-haspopup="menu"
+                  aria-expanded="false">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+
+          <!-- Dropdown -->
+          <div id="addMenu"
+               class="absolute left-2 mt-2 w-44 rounded-xl border border-gray-200 bg-white shadow-xl hidden"
+               role="menu" aria-labelledby="addMenuBtn">
+            <a href="./shop.html"
+               class="block px-4 py-2.5 text-sm hover:bg-gray-50 rounded-t-xl"
+               role="menuitem">Shop</a>
+            <a href="./about.html"
+               class="block px-4 py-2.5 text-sm hover:bg-gray-50"
+               role="menuitem">About Us</a>
+            <!-- Example extra item (remove if not needed)
+            <a href="./terms.html"
+               class="block px-4 py-2.5 text-sm hover:bg-gray-50 rounded-b-xl"
+               role="menuitem">Ts &amp; Cs</a>
+            -->
+          </div>
+        </div>
+
+        <!-- Cart -->
+        <a href="./cart.html" class="relative h-10 w-10 flex items-center justify-center" aria-label="Cart">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 6h15l-1.5 9h-12z"/>
+        <path d="M6 6l-2-2"/>
+        <circle cx="9" cy="20" r="1"/>
+        <circle cx="18" cy="20" r="1"/>
+        </svg>
+        <span class="absolute -top-1 -right-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-green-500 text-white">0</span>
+       </a>
+
+
+         <!-- Wishlist -->
+<a href="./shop.html" class="h-10 w-10 hidden xs:flex sm:flex items-center justify-center" aria-label="Wishlist">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 22l7.8-8.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>
+  </svg>
+</a>
+
+
+         <!-- Search -->
+<div class="relative">
+  <button id="searchBtn" class="h-10 w-10 hidden sm:flex items-center justify-center" aria-label="Search">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="M21 21l-4.3-4.3"/>
+    </svg>
+  </button>
+
+  <!-- Search Overlay -->
+  <div id="searchBox" class=" fixed left-1/2 -translate-x-1/2 top-24 right-0 w-[600px] sm:w-[700px] hidden z-50 " >
+    <div class="flex items-center bg-white shadow-xl border border-gray-200 rounded-lg overflow-hidden">
+      <input type="text" placeholder="Search..."
+             class="flex-1 px-4 py-3 text-sm focus:outline-none"/>
+      <button class="px-4 text-gray-600 hover:text-black">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="M21 21l-4.3-4.3"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+            <!-- Phone + Social (md+) -->
+<div class="hidden lg:flex items-center gap-2 ml-2">
+  <!-- Phone -->
+     <a href="tel:+26771889596" class="flex items-center gap-2 text-[#2E3192] hover:text-[#2E3192]/80">
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2 5.5C2 4.12 3.12 3 4.5 3h2.1c.66 0 1.25.42 1.45 1.04l1.05 3.16a1.5 1.5 0 01-.39 1.54l-1.1 1.1a15.05 15.05 0 006.6 6.6l1.1-1.1a1.5 1.5 0 011.54-.39l3.16 1.05c.62.2 1.04.79 1.04 1.45v2.1c0 1.38-1.12 2.5-2.5 2.5h-.5C9.82 21 3 14.18 3 5.5v0z"/>
+    </svg>
+    <span class="text-sm font-medium whitespace-nowrap">+263 77 472 6621</span>
+  </a>
+
+  <!-- Facebook -->
+  <a href="#" class="h-8 w-8 flex items-center justify-center" aria-label="Facebook">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M22 12c0-5.522-4.478-10-10-10S2 6.478 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54v-2.89h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.875h2.773l-.443 2.89h-2.33v6.987C18.343 21.128 22 16.991 22 12"/>
+    </svg>
+  </a>
+
+  <!-- TikTok -->
+  <a href="#" class="h-8 w-8 flex items-center justify-center" aria-label="TikTok">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 2c.6 3.3 2.7 5.2 6 5.3V11c-1.7.1-3.3-.5-4.7-1.5v6.4c0 3-2.5 5.5-5.5 5.5S2.3 18.9 2.3 15.9s2.5-5.5 5.5-5.5c.5 0 1 .1 1.5.2V13c-.9-.3-1.9.2-2.2 1.1-.4.9.1 1.9 1 2.3.9.4 1.9-.1 2.3-1 .1-.2.1-.4.1-.6V2h1.5z"/>
+    </svg>
+  </a>
+</div>
+
+
+        <!-- Auth/CTA (lg+) -->
+        <div class="hidden lg:flex items-center gap-3 ml-2">
+          <a href="./signin.html"
+             class="h-10 px-4 inline-flex items-center justify-center rounded-full border border-gray-300 text-sm font-medium leading-none whitespace-nowrap hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-300">
+            Sign in
+          </a>
+          <a href="./contact.html"
+           class="h-10 px-4 inline-flex items-center justify-center rounded-full border border-[#2E3192] text-[#2E3192] text-sm font-semibold leading-none whitespace-nowrap hover:bg-[#DF1E26]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DF1E26]"
+>
+            Contact Us
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button id="mobileMenuBtn" class="md:hidden ml-1 h-10 w-10 inline-flex items-center justify-center" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile dropdown menu -->
+<!-- Backdrop (keep this once in the page) -->
+<div id="backdrop"
+     class="fixed inset-0 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"
+     aria-hidden="true"></div>
+
+<!-- RIGHT off-canvas mobile menu -->
+<div id="mobileMenu"
+     class="fixed inset-y-0 right-0 z-[60] w-80 max-w-[85%]
+            bg-white border-l border-gray-200 shadow-xl
+            transform translate-x-full transition-transform duration-300
+            md:hidden hidden">
+
+  <!-- Top bar with close -->
+  <div class="h-14 flex items-center justify-end px-3 border-b border-gray-100">
+    <button id="mobileMenuClose"
+            class="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-gray-100"
+            aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Scrollable content -->
+  <div class="h-[calc(100vh-3.5rem)] overflow-y-auto">
+
+    <!-- Search (on white, rounded green like the image) -->
+    <div class="px-4 pt-3 pb-2 bg-white ">
+      <div class="flex items-center gap-2 bg-white rounded-xl border-2 border-green-300 px-3 py-2">
+        <input type="text" placeholder="Search..." class="flex-1 outline-none text-sm placeholder-gray-500">
+        <button class="shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.3-4.3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu list (white background, separators like screenshot) -->
+    <nav class="mt-1 bg-white text-gray-900">
+      <a href="./index.html"     class="block px-4 py-3 border-t border-gray-200">Home</a>
+      <a href="./pricing.html"   class="block px-4 py-3 border-t border-gray-200">Pricing</a>
+      <a href="/Event.html"      class="block px-4 py-3 border-t border-gray-200">Register</a>
+      <a href="./route-map.html" class="block px-4 py-3 border-t border-gray-200">Route Map</a>
+      <a href="./shop.html"      class="block px-4 py-3 border-t border-gray-200">Shop</a>
+      <a href="./about.html"     class="block px-4 py-3 border-t border-gray-200">About Us</a>
+      <a href="./terms.html"     class="block px-4 py-3 border-t border-gray-200">Ts &amp; Cs</a>
+    </nav>
+
+    <!-- Footer bits -->
+    <div class="px-4 py-4 border-t border-gray-200 bg-white">
+      <a href="tel:+26771889596" class="flex items-center gap-2 text-gray-700">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2 5.5C2 4.12 3.12 3 4.5 3h2.1c.66 0 1.25.42 1.45 1.04l1.05 3.16a1.5 1.5 0 01-.39 1.54l-1.1 1.1a15.05 15.05 0 006.6 6.6l1.1-1.1a1.5 1.5 0 011.54-.39l3.16 1.05c.62.2 1.04.79 1.04 1.45v2.1c0 1.38-1.12 2.5-2.5 2.5h-.5C9.82 21 3 14.18 3 5.5v0z"/>
+        </svg>
+        <span class="text-sm font-medium">+267 71 889 596</span>
+      </a>
+
+      <div class="mt-3 flex items-center gap-3">
+        <a href="#" aria-label="Facebook" class="h-8 w-8 flex items-center justify-center rounded-full border border-gray-300">f</a>
+        <a href="#" aria-label="TikTok"   class="h-8 w-8 flex items-center justify-center rounded-full border border-gray-300">♪</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</header>
+
+  <main class="min-h-screen flex items-center justify-center p-6">
+    <!-- Card -->
+    <div class="relative w-full max-w-5xl rounded-[28px] shadow-2xl overflow-hidden bg-white">
+      <div class="grid md:grid-cols-2">
+        <!-- Left: Illustration -->
+        <div class="relative h-72 md:h-[520px]">
+  <div
+    class="absolute inset-0  bg-cover bg-center">
+      <img src="images/home.png" alt="Event" class="w-full h-full object-cover"/>
+  </div>
+  <!-- soft overlay + welcome -->
+  <div class="absolute inset-0 bg-black/50"></div>
+  <div class="absolute left-20 top-56">
+                 <span class="tracking-[0.75em] text-white text-3xl font-bold tracking-tight text-slate-900">Matthew Rusike <br> Charity Run 2025</span>
+  </div>
+</div>
+
+        <!-- Right: Form panel -->
+          <section class="relative bg-[#2a3a5c] text-white p-8 sm:p-10 md:p-12">
+          <!-- curved divider -->
+          <svg class="pointer-events-none hidden md:block absolute inset-y-0 -left-10 h-full w-24 text-gray-400"
+               viewBox="0 0 100 100" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+            <!-- Bulge curve -->
+            <path d="M100,0 C45,28 45,72 100,100 L0,100 L0,0 Z"/>
+          </svg>
+
+          <h1 class="text-2xl font-semibold leading-tight">Hello!<br>We are glad to see you :)</h1>
+
+          <!-- Social -->
+          <div class="mt-6 flex items-center gap-3">
+            <button
+              class="inline-flex items-center gap-2 rounded-full px-4 h-10 bg-white/95 text-emerald-800 font-medium shadow">
+              <svg class="h-4 w-4" viewBox="0 0 533.5 544.3"><path fill="#4285F4" d="M533.5 278.4c0-18.6-1.7-37-5.2-54.8H272v103.8h147c-6.3 34-25 62.8-53.2 82v68.1h85.9c50.2-46.3 81.8-114.5 81.8-199.1z"/><path fill="#34A853" d="M272 544.3c72.6 0 133.6-24 178.1-65.2l-85.9-68.1c-23.8 16-54.2 25.5-92.2 25.5-70.9 0-131-47.8-152.6-112.1H31.1v70.5C75.8 493.1 167.5 544.3 272 544.3z"/><path fill="#FBBC04" d="M119.4 324.4c-10.6-31.8-10.6-66.2 0-98l.1-70.5H31.1c-41.6 82.6-41.6 156.3 0 238.9l88.3-70.4z"/><path fill="#EA4335" d="M272 107.7c39.5-.6 77.6 14.6 106.6 42.6l79.4-79.4C404.6 25 343.8 0 272 0 167.5 0 75.8 51.2 31.1 146.3l88.3 70.5C141 155.1 201.1 107.7 272 107.7z"/></svg>
+              Sign up with Google
+            </button>
+
+            <a class="h-10 w-10 rounded-full bg-white/10 hover:bg-white/20 grid place-items-center"
+               href="#" aria-label="Facebook">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H8v-2.9h2.4V9.6c0-2.4 1.4-3.8 3.6-3.8 1 0 2 .2 2 .2v2.3h-1.1c-1.1 0-1.5.7-1.5 1.4v1.7h2.6l-.4 2.9h-2.2v7A10 10 0 0 0 22 12z"/></svg>
+            </a>
+            <a class="h-10 w-10 rounded-full bg-white/10 hover:bg-white/20 grid place-items-center"
+               href="#" aria-label="Twitter">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 7.4c.8-.5 1.5-1.2 2-2-.8.4-1.6.7-2.5.8A4.1 4.1 0 0 0 12 9.6v.9A11.6 11.6 0 0 1 3 6.3s-4 9.6 5.7 13.3c-2.1 1.5-4.8 2.1-7.4 1.8 9.7 5.5 21.7-1.6 21.1-12.3.8-.6 1.5-1.4 2-2.2-.7.3-1.5.6-2.3.7z"/></svg>
+            </a>
+          </div>
+
+          <!-- Divider -->
+          <div class="mt-6 flex items-center gap-4 text-teal-200">
+            <div class="h-px flex-1 bg-white/20"></div>
+            <span class="text-sm">Or</span>
+            <div class="h-px flex-1 bg-white/20"></div>
+          </div>
+
+          <!-- Form -->
+          <form class="mt-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="sr-only" for="name">Name</label>
+                <input id="name" type="text" placeholder="Name"
+                       class="w-full h-11 px-4 rounded-full bg-white/10 border border-white/20 text-white placeholder:white/70 outline-none focus:ring-2 focus:ring-emerald-300/60">
+              </div>
+              <div>
+                <label class="sr-only" for="email">Email Address</label>
+                <input id="email" type="email" placeholder="Email Address"
+                       class="w-full h-11 px-4 rounded-full bg-white/10 border border-white/20 text-white placeholder:white/70 outline-none focus:ring-2 focus:ring-emerald-300/60">
+              </div>
+              <div>
+                <label class="sr-only" for="password">Password</label>
+                <input id="password" type="password" placeholder="Password"
+                       class="w-full h-11 px-4 rounded-full bg-white/10 border border-white/20 text-white placeholder:white/70 outline-none focus:ring-2 focus:ring-emerald-300/60">
+              </div>
+              <div>
+                <label class="sr-only" for="repeat">Repeat Password</label>
+                <input id="repeat" type="password" placeholder="Repeat Password"
+                       class="w-full h-11 px-4 rounded-full bg-white/10 border border-white/20 text-white placeholder:white/70 outline-none focus:ring-2 focus:ring-emerald-300/60">
+              </div>
+            </div>
+
+            <label class="mt-2 flex items-start gap-3 text-sm leading-6">
+              <input type="checkbox" class="mt-1 h-4 w-4 rounded border-white/30 bg-white/10 text-emerald-400 focus:ring-emerald-300">
+              <span>I agree <a href="#" class="underline underline-offset-2">Terms of Service</a> and <a href="#" class="underline underline-offset-2">Privacy Policy</a></span>
+            </label>
+
+            <button
+              class="mt-3 inline-flex w-full sm:w-auto items-center justify-center h-11 rounded-full px-8
+                     font-semibold text-emerald-900
+                     bg-gradient-to-r from-emerald-200 via-emerald-300 to-emerald-200
+                     hover:brightness-105 active:brightness-95">
+              Sign Up
+            </button>
+            <!-- Sign In Link -->
+<p class="mt-4 text-sm text-teal-50">
+  Already have an account?
+  <a href="./signin.html" class="font-semibold underline underline-offset-4 hover:text-white">
+    Sign in
+  </a>
+</p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  
+<footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</footer>
+</body>
+</html>

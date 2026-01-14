@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Ridge | Pricing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+ 
+    
+  <link rel="icon" type="images/png" sizes="32x32" href="images/ridge.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/ridge.png">
+
+</head>
+<body class="bg-white text-gray-900">
+
+
+  
+<!-- Header -->
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <!-- Left: Logo -->
+   <a href="index.html" class="flex items-center gap-3 shrink-0">
+  <img 
+    src="images/the ridge.png" 
+    class="h-12 w-16 md:h-32 md:w-36" 
+    alt="logo" style="margin-left: -4%;"
+  />
+</a>
+
+      <!-- Center: Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a class="text-gray-800 hover:text-black font-medium" href="index.html">Home</a>
+              <a class="text-gray-800 hover:text-black font-medium"
+   href="pricing.html"
+   style="color:#ED3037;font-weight:500;">
+  Pricing
+</a>
+        <a class="text-gray-800 hover:text-black font-medium" href="Event.html">Events</a>
+        <a class="text-gray-800 hover:text-black font-medium" href="#">Route Map</a>
+      </nav>
+
+
+            <!-- Phone + Social (md+) -->
+<div class="hidden lg:flex items-center gap-2 ml-2">
+  <!-- Phone -->
+     <a href="tel:+263784679659" class="flex items-center gap-2 text-[#ED3037] hover:text-[#2E3192]/80">
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2 5.5C2 4.12 3.12 3 4.5 3h2.1c.66 0 1.25.42 1.45 1.04l1.05 3.16a1.5 1.5 0 01-.39 1.54l-1.1 1.1a15.05 15.05 0 006.6 6.6l1.1-1.1a1.5 1.5 0 011.54-.39l3.16 1.05c.62.2 1.04.79 1.04 1.45v2.1c0 1.38-1.12 2.5-2.5 2.5h-.5C9.82 21 3 14.18 3 5.5v0z"/>
+    </svg>
+    <span class="text-sm font-medium whitespace-nowrap">+263 784 679 9659</span>
+  </a>
+
+  <!-- Facebook -->
+  <a href="#" class="h-8 w-8 flex items-center justify-center" aria-label="Facebook">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M22 12c0-5.522-4.478-10-10-10S2 6.478 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54v-2.89h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.875h2.773l-.443 2.89h-2.33v6.987C18.343 21.128 22 16.991 22 12"/>
+    </svg>
+  </a>
+
+  
+</div>
+
+        <!-- Mobile menu button -->
+        <button id="mobileMenuBtn" class="md:hidden ml-1 h-10 w-10 inline-flex items-center justify-center" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile dropdown menu -->
+<!-- Backdrop (keep this once in the page) -->
+<div id="backdrop"
+     class="fixed inset-0 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"
+     aria-hidden="true"></div>
+
+<!-- RIGHT off-canvas mobile menu -->
+<div id="mobileMenu"
+     class="fixed inset-y-0 right-0 z-[60] w-80 max-w-[85%]
+            bg-white border-l border-gray-200 shadow-xl
+            transform translate-x-full transition-transform duration-300
+            md:hidden hidden">
+
+  <!-- Top bar with close -->
+  <div class="h-14 flex items-center justify-end px-3 border-b border-gray-100">
+    <button id="mobileMenuClose"
+            class="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-gray-100"
+            aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Scrollable content -->
+  <div class="h-[calc(100vh-3.5rem)] overflow-y-auto">
+
+    <!-- Search (on white, rounded green like the image) -->
+    <div class="px-4 pt-3 pb-2 bg-white ">
+      <div class="flex items-center gap-2 bg-white rounded-xl border-2 border-green-300 px-3 py-2">
+        <input type="text" placeholder="Search..." class="flex-1 outline-none text-sm placeholder-gray-500">
+        <button class="shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.3-4.3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu list (white background, separators like screenshot) -->
+    <nav class="mt-1 bg-white text-gray-900">
+      <a href="./index.html"     class="block px-4 py-3 border-t border-gray-200">Home</a>
+      <a href="./pricing.html"   class="block px-4 py-3 border-t border-gray-200">Pricing</a>
+      <a href="/Event.html"      class="block px-4 py-3 border-t border-gray-200">Events</a>
+      <a href="./route-map.html" class="block px-4 py-3 border-t border-gray-200">Route Map</a>
+     
+    </nav>
+
+    <!-- Footer bits -->
+    <div class="px-4 py-4 border-t border-gray-200 bg-white">
+         <a href="tel:+263784679659" class="flex items-center gap-2 text-[#ED3037] hover:text-[#2E3192]/80">
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2 5.5C2 4.12 3.12 3 4.5 3h2.1c.66 0 1.25.42 1.45 1.04l1.05 3.16a1.5 1.5 0 01-.39 1.54l-1.1 1.1a15.05 15.05 0 006.6 6.6l1.1-1.1a1.5 1.5 0 011.54-.39l3.16 1.05c.62.2 1.04.79 1.04 1.45v2.1c0 1.38-1.12 2.5-2.5 2.5h-.5C9.82 21 3 14.18 3 5.5v0z"/>
+    </svg>
+    <span class="text-sm font-medium whitespace-nowrap">+263 784 679 9659</span>
+  </a>
+
+      <div class="mt-3 flex items-center gap-3">
+        <a href="#" aria-label="Facebook" class="h-8 w-8 flex items-center justify-center rounded-full border border-gray-300">f</a>
+       
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</header>
+
+<!-- Pricing -->
+<!-- Add Alpine.js for toggle logic -->
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+
+
+ 
+
+    <section id="pricing" class="bg-gradient-to-b from-[#d7d8ff] via-[#e7e6ff] to-[#f5f5ff] py-20">
+  <div class="max-w-7xl mx-auto px-6 text-center">
+    <!-- Heading -->
+    <div>
+      <h2 class="text-4xl md:text-5xl font-bold text-slate-900">Race Pricing</h2>
+      <p class="mt-3 text-slate-600 text-base md:text-lg">
+        Choose your preferred distance and join the cause!
+      </p>
+    </div>
+
+    <!-- Pricing Cards -->
+    <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      
+      <!-- Card 1 -->
+      <div class="flex flex-col bg-white border border-slate-200 rounded-3xl shadow-md hover:shadow-xl transition p-8">
+        <h3 class="text-xl font-semibold text-slate-900">5km Family Fun Run</h3>
+        <p class="mt-2 text-slate-500 text-sm">Perfect for all ages and families</p>
+        <div class="mt-6">
+          <span class="text-4xl font-bold text-slate-900">$5</span>
+          <span class="text-slate-500 text-sm">/person</span>
+        </div>
+        <ul class="mt-6 space-y-2 text-sm text-slate-600 text-left">
+          <li>👟 Family-friendly route</li>
+          <li>🎉 Finisher medal</li>
+          <li>🥤 Refreshment station</li>
+        </ul>
+        <a href="5-km.html" 
+           class="mt-8 inline-block bg-[#2E3192] hover:bg-[#1f2266] text-white py-3 px-6 rounded-full font-semibold text-center transition">
+          Register Now
+        </a>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="flex flex-col bg-gradient-to-b from-[#f4f3ff] to-[#ffffff] border border-red-300 rounded-3xl shadow-lg hover:shadow-2xl transition p-8 relative ring-2 ring-red-500">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-red-600 text-white text-xs px-4 py-1 rounded-full font-semibold">
+          Most Popular
+        </div>
+        <h3 class="text-xl font-semibold text-slate-900">10km Charity Challenge</h3>
+        <p class="mt-2 text-slate-500 text-sm">For fitness enthusiasts and runners</p>
+        <div class="mt-6">
+          <span class="text-4xl font-bold text-slate-900">$10</span>
+          <span class="text-slate-500 text-sm">/person</span>
+        </div>
+        <ul class="mt-6 space-y-2 text-sm text-slate-600 text-left">
+          <li>🔥 Endurance challenge</li>
+          <li>🎽 Official race T-shirt</li>
+          <li>🥇 Medal & certificate</li>
+        </ul>
+        <a href="10-km.html" 
+           class="mt-8 inline-block bg-[#2E3192] hover:bg-[#1f2266] text-white py-3 px-6 rounded-full font-semibold text-center transition">
+          Register Now
+        </a>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="flex flex-col bg-white border border-slate-200 rounded-3xl shadow-md hover:shadow-xl transition p-8">
+        <h3 class="text-xl font-semibold text-slate-900">Corporate & School Teams</h3>
+        <p class="mt-2 text-slate-500 text-sm">Compete for the Best Team Spirit Award</p>
+        <div class="mt-6">
+          <span class="text-4xl font-bold text-slate-900">$15</span>
+          <span class="text-slate-500 text-sm">/team member</span>
+        </div>
+        <ul class="mt-6 space-y-2 text-sm text-slate-600 text-left">
+          <li>🤝 Team competition</li>
+          <li>🏆 Awards for top teams</li>
+          <li>🎉 Includes branded bibs</li>
+        </ul>
+        <a href="team.html" 
+           class="mt-8 inline-block bg-[#2E3192] hover:bg-[#1f2266] text-white py-3 px-6 rounded-full font-semibold text-center transition">
+          Register Now
+        </a>
+      </div>
+    </div>
+
+    <p class="mt-10 text-sm text-slate-500">
+      *All registrations include bib, hydration support & finisher medal.
+    </p>
+  </div>
+</section>
+
+
+    <!-- Footer -->
+    <p class="mt-10 text-sm text-slate-500">
+      *All registration fees include race bib, hydration support, and finisher medal.
+    </p>
+  </div>
+</section>
+
+
+  
+
+<footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>21KM | Event</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style> body{font-family:Poppins,ui-sans-serif,system-ui} </style>
+</head>
+<body class="bg-white text-slate-900">
+
+ <!-- Header -->
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <!-- Left: Logo -->
+   <a href="index.html" class="flex items-center gap-3 shrink-0">
+  <img 
+    src="images/the ridge.png" 
+    class="h-12 w-16 md:h-32 md:w-36" 
+    alt="logo" style="margin-left: -4%;"
+  />
+</a>
+
+      <!-- Center: Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a class="text-gray-800 hover:text-black font-medium" href="index.html">Home</a>
+        <a class="text-gray-800 hover:text-black font-medium" href="pricing.html">Pricing</a>
+            <a class="text-gray-800 hover:text-black font-medium"
+   href="Event.html"
+   style="color:#ED3037;font-weight:700;">
+  Events
+</a>
+        <a class="text-gray-800 hover:text-black font-medium" href="#">Route Map</a>
+      </nav>
+
+
+            <!-- Phone + Social (md+) -->
+<div class="hidden lg:flex items-center gap-2 ml-2">
+  <!-- Phone -->
+         <a href="tel:+263784679659" class="flex items-center gap-2 text-[#ED3037] hover:text-[#2E3192]/80">
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2 5.5C2 4.12 3.12 3 4.5 3h2.1c.66 0 1.25.42 1.45 1.04l1.05 3.16a1.5 1.5 0 01-.39 1.54l-1.1 1.1a15.05 15.05 0 006.6 6.6l1.1-1.1a1.5 1.5 0 011.54-.39l3.16 1.05c.62.2 1.04.79 1.04 1.45v2.1c0 1.38-1.12 2.5-2.5 2.5h-.5C9.82 21 3 14.18 3 5.5v0z"/>
+    </svg>
+    <span class="text-sm font-medium whitespace-nowrap">+263 784 679 9659</span>
+  </a>
+
+  <!-- Facebook -->
+  <a href="#" class="h-8 w-8 flex items-center justify-center" aria-label="Facebook">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M22 12c0-5.522-4.478-10-10-10S2 6.478 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54v-2.89h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.875h2.773l-.443 2.89h-2.33v6.987C18.343 21.128 22 16.991 22 12"/>
+    </svg>
+  </a>
+
+  
+</div>
+
+        <!-- Mobile menu button -->
+        <button id="mobileMenuBtn" class="md:hidden ml-1 h-10 w-10 inline-flex items-center justify-center" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile dropdown menu -->
+<!-- Backdrop (keep this once in the page) -->
+<div id="backdrop"
+     class="fixed inset-0 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"
+     aria-hidden="true"></div>
+
+<!-- RIGHT off-canvas mobile menu -->
+<div id="mobileMenu"
+     class="fixed inset-y-0 right-0 z-[60] w-80 max-w-[85%]
+            bg-white border-l border-gray-200 shadow-xl
+            transform translate-x-full transition-transform duration-300
+            md:hidden hidden">
+
+  <!-- Top bar with close -->
+  <div class="h-14 flex items-center justify-end px-3 border-b border-gray-100">
+    <button id="mobileMenuClose"
+            class="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-gray-100"
+            aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Scrollable content -->
+  <div class="h-[calc(100vh-3.5rem)] overflow-y-auto">
+
+    <!-- Search (on white, rounded green like the image) -->
+    <div class="px-4 pt-3 pb-2 bg-white ">
+      <div class="flex items-center gap-2 bg-white rounded-xl border-2 border-green-300 px-3 py-2">
+        <input type="text" placeholder="Search..." class="flex-1 outline-none text-sm placeholder-gray-500">
+        <button class="shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.3-4.3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu list (white background, separators like screenshot) -->
+    <nav class="mt-1 bg-white text-gray-900">
+      <a href="./index.html"     class="block px-4 py-3 border-t border-gray-200">Home</a>
+      <a href="./pricing.html"   class="block px-4 py-3 border-t border-gray-200">Pricing</a>
+           <a class="text-gray-800 hover:text-black font-medium"
+   href="Event.html"
+   style="color:#ED3037;font-weight:700;">
+  Events
+</a>
+      <a href="./route-map.html" class="block px-4 py-3 border-t border-gray-200">Route Map</a>
+     
+    </nav>
+
+    <!-- Footer bits -->
+    <div class="px-4 py-4 border-t border-gray-200 bg-white">
+          <a href="tel:+263784679659" class="flex items-center gap-2 text-[#ED3037] hover:text-[#2E3192]/80">
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2 5.5C2 4.12 3.12 3 4.5 3h2.1c.66 0 1.25.42 1.45 1.04l1.05 3.16a1.5 1.5 0 01-.39 1.54l-1.1 1.1a15.05 15.05 0 006.6 6.6l1.1-1.1a1.5 1.5 0 011.54-.39l3.16 1.05c.62.2 1.04.79 1.04 1.45v2.1c0 1.38-1.12 2.5-2.5 2.5h-.5C9.82 21 3 14.18 3 5.5v0z"/>
+    </svg>
+    <span class="text-sm font-medium whitespace-nowrap">+263 784 679 9659</span>
+  </a>
+
+      <div class="mt-3 flex items-center gap-3">
+        <a href="#" aria-label="Facebook" class="h-8 w-8 flex items-center justify-center rounded-full border border-gray-300">f</a>
+       
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</header>
+  <!-- Page -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
+    <!-- Breadcrumb -->
+       <nav class="text-sm font-medium" style="color:#ED3037;">
+  <a href="Event.html" class="hover:underline" style="color:#ED3037;">All Events</a>
+  <span class="mx-1.5 text-slate-400">/</span>
+  <span style="color:#ED3037;">21 KM Race</span>
+  </nav>
+
+    <div class="mt-4 grid lg:grid-cols-12 gap-6">
+      <!-- LEFT: hero + content -->
+      <section class="lg:col-span-8">
+        <!-- Hero card -->
+        <div class="rounded-xl overflow-hidden bg-slate-100">
+        <div class="relative">
+  <img
+    src="images/42km.jpg"
+    alt="Marathon"
+    class="w-full h-56 sm:h-72 lg:h-80 object-cover">
+
+  <!-- Dark overlay -->
+  <div class="absolute inset-0 bg-black/50"></div>
+
+  <!-- Optional text on top -->
+  <div class="absolute left-5 bottom-5 text-white">
+    <div class="text-3xl sm:text-4xl font-extrabold">21KM</div>
+    <p class="text-white/90 text-lg">The Ridge Marathon
+!</p>
+  </div>
+</div>
+        </div>
+
+        <!-- Title + Body -->
+        <div class="mt-6">
+          <h1 class="text-1xl sm:text-2xl font-semibold">Join us for this Main Event</h1>
+          <div class="mt-4 space-y-4 text-slate-700 leading-7">
+               <p>
+          The ultimate distance for seasoned athletes who want to conquer The Ridge in full. A demanding 21km race that rewards disciplined training, smart pacing, and a powerful finish across the line.
+           </p>
+          
+            
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: sidebar -->
+      <aside class="lg:col-span-4">
+        <!-- Register button -->
+       <!-- Register button -->
+        <a href="#"
+  data-register-open
+  data-ticket='{"id":1,"name":"21KM Race","price":20}'
+  class="w-full inline-flex items-center justify-center h-12 rounded-full border border-emerald-600 text-emerald-700 font-semibold hover:bg-emerald-50">
+  Register
+</a>
+
+        <!-- Date/time card -->
+        <div class="mt-4 rounded-xl border border-slate-200 p-4">
+          <div class="flex items-center gap-4">
+            <div class="flex flex-col items-center justify-center w-16 h-16 rounded-xl border border-slate-200">
+              <div class="text-3xl font-extrabold">19</div>
+            </div>
+            <div>
+              <div class="text-sm text-slate-600">October 2025</div>
+              <div class="text-sm font-semibold">
+                06:00 <span class="text-slate-400">→</span> 17:30
+              </div>
+              <div class="text-xs text-slate-500">Harare, Zimbabwe</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add to calendar -->
+         <div class="mt-4">
+  <div class="text-slate-700 font-medium">Add to calendar:</div>
+  <div class="mt-3 flex items-center gap-3">
+
+    <!-- Apple Calendar (ICS download) -->
+    <a href="https://beta.icloud.com/calendar/"
+       download
+       class="h-10 w-10 rounded-full border border-slate-300 inline-flex items-center justify-center bg-white"
+       title="Add to Apple Calendar">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg"
+           alt="Apple Calendar" class="h-5 w-5">
+    </a>
+
+    <!-- Outlook Calendar -->
+    <a href="https://outlook.live.com/calendar/0/deeplink/compose?subject=3km%20Fun%20Run&startdt=2025-09-28T05:30:00&enddt=2025-09-28T17:30:00&body=Join%20us%20for%20the%203km%20Fun%20Run%20event!&location=Maun%2C%20Botswana"
+       target="_blank"
+       class="h-10 w-10 rounded-full border border-slate-300 inline-flex items-center justify-center bg-white"
+       title="Add to Outlook Calendar">
+      <img src="images/outlook-svgrepo-com.svg"
+           alt="Outlook Calendar" class="h-5 w-5">
+    </a>
+
+    <!-- Google Calendar -->
+    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=3km+Fun+Run&dates=20250928T053000Z/20250928T173000Z&details=Join+us+for+the+3km+Fun+Run+event!&location=Maun%2C+Botswana"
+       target="_blank"
+       class="h-10 w-10 rounded-full border border-slate-300 inline-flex items-center justify-center bg-white"
+       title="Add to Google Calendar">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Google_Calendar_icon_%282020%29.svg"
+           alt="Google Calendar" class="h-5 w-5">
+    </a>
+
+  </div>
+</div>
+
+         <!-- Organizer -->
+        <div class="mt-6 space-y-3">
+          <h3 class="text-lg font-semibold">Organizer</h3>
+          <div class="rounded-xl border border-slate-200 p-4">
+            <div class="font-medium">The Ridge</div>
+            <div class="mt-2 text-sm text-slate-700 space-y-1">
+              <div class="flex items-center gap-2">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5.5C2 4.12 3.12 3 4.5 3h2.1c.66 0 1.25.42 1.45 1.04l1.05 3.16a1.5 1.5 0 01-.39 1.54l-1.1 1.1a15.05 15.05 0 006.6 6.6l1.1-1.1a1.5 1.5 0 011.54-.39l3.16 1.05c.62.2 1.04.79 1.04 1.45v2.1c0 1.38-1.12 2.5-2.5 2.5h-.5C9.82 21 3 14.18 3 5.5"/></svg>
+                <span>+263 784 679 659 / +263 772 376 067</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8"/><path d="M21 8v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><path d="M3 8l9-6 9 6"/></svg>
+                <span>info@therigde.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Share (placeholder) -->
+        <div class="mt-6">
+          <h3 class="text-lg font-semibold">Share</h3>
+          <p class="text-slate-600 text-sm">Find out what people see and say about this event, and share the page.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  
+  <!-- ===== Tickets Modal ===== -->
+<div id="ticketModal" class="fixed inset-0 z-[70] hidden">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" data-modal-close></div>
+
+  <!-- Panel -->
+  <div class="absolute left-1/2 top-1/2 w-[92vw] max-w-xl -translate-x-1/2 -translate-y-1/2
+              rounded-2xl bg-white shadow-2xl border border-slate-200
+              opacity-0 scale-95 transition-all duration-200"
+       role="dialog" aria-modal="true" aria-labelledby="ticketsTitle"
+       data-modal-panel>
+    <!-- Header -->
+    <div class="flex items-center justify-between px-5 py-4 border-b border-slate-200">
+      <h3 id="ticketsTitle" class="text-xl font-semibold">Tickets</h3>
+      <button class="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-slate-100"
+              aria-label="Close" data-modal-close>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Content -->
+    <div class="px-5 py-4">
+      <div class="flex items-center gap-3">
+        <div class="flex-1">
+          <div class="text-lg font-semibold" id="ticketName">21KM</div>
+          <div class="text-sm text-slate-500">Sales end on 12/12/2025, 23:00 (Harare, Zimbabwe)</div>
+        </div>
+        <div class="px-4 py-2 rounded-full border border-slate-300 font-semibold text-slate-900">
+          <span id="ticketPrice">20.00</span> 
+        </div>
+        <div>
+          <select id="ticketQty"
+                  class="h-10 rounded-lg border border-slate-300 px-3 ml-4 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+      </div>
+    </div>
+   
+      <!-- Footer -->
+    <div class="flex items-center justify-end gap-3 px-5 py-4 border-t border-slate-200">
+      <button class="h-11 px-5 rounded-full bg-slate-100 text-slate-800 hover:bg-slate-200" data-modal-close>Close</button>
+   <button id="ticketSubmit" type="button"
+  class="h-11 px-6 rounded-full bg-emerald-600 text-white font-semibold hover:bg-emerald-700">
+  Register
+</button>
+    </div>
+  </div>
+</div>
+
+<div id="attendeeModal" class="fixed inset-0 z-[80] hidden">
+  <!-- Backdrop -->
+  <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" data-attendee-close></div>
+
+  <!-- Panel -->
+  <div class="absolute left-1/2 top-1/2 w-[96vw] max-w-4xl -translate-x-1/2 -translate-y-1/2
+              rounded-2xl bg-white shadow-2xl border border-slate-200
+              opacity-0 scale-95 transition-all duration-200"
+       role="dialog" aria-modal="true" aria-labelledby="attendeeTitle"
+       data-attendee-panel>
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-6 py-5 border-b border-slate-200">
+      <h3 id="attendeeTitle" class="text-2xl font-semibold">Attendees</h3>
+      <button class="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-slate-100"
+              aria-label="Close" data-attendee-close>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Sticky ticket row -->
+    <div class="px-6 py-4 border-b border-slate-200">
+      <div class="text-xl font-semibold">
+         <span id="attendeeTicketName">5km</span>
+      </div>
+    </div>
+
+    <!-- Body (scrollable) -->
+    <div class="max-h-[70vh] overflow-y-auto px-6 py-5">
+     <form id="attendeeForm" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+  <!-- Name -->
+  <div>
+    <label for="full_name" class="block text-sm font-medium text-slate-700 mb-1">Name *</label>
+    <input id="full_name" name="full_name" type="text" required 
+           class="w-full h-11 rounded-lg border border-slate-300 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+  </div>
+
+  <!-- ID/Passport -->
+  <div>
+    <label for="id_number" class="block text-sm font-medium text-slate-700 mb-1">ID/Passport # *</label>
+    <input id="id_number" name="id_number" type="text" required 
+           class="w-full h-11 rounded-lg border border-slate-300 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+  </div>
+
+  <!-- Date of Birth -->
+  <div>
+    <label for="dob" class="block text-sm font-medium text-slate-700 mb-1">Date of Birth *</label>
+    <input id="dob" name="dob" type="date" required 
+           class="w-full h-11 rounded-lg border border-slate-300 px-3 pr-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+  </div>
+
+  <!-- Gender -->
+  <div>
+    <label for="gender" class="block text-sm font-medium text-slate-700 mb-1">Gender *</label>
+    <select id="gender" name="gender" required 
+            class="w-full h-11 rounded-lg border border-slate-300 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+      <option value="" selected disabled>Select…</option>
+      <option value="female">Female</option>
+      <option value="male">Male</option>
+      <option value="nonbinary">Non-binary</option>
+      <option value="notsay">Prefer not to say</option>
+    </select>
+  </div>
+
+  <!-- Nationality -->
+  <div>
+    <label for="nationality" class="block text-sm font-medium text-slate-700 mb-1">Nationality *</label>
+    <input id="nationality" name="nationality" type="text" required 
+           class="w-full h-11 rounded-lg border border-slate-300 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+  </div>
+
+  <!-- Phone -->
+  <div>
+    <label for="phone" class="block text-sm font-medium text-slate-700 mb-1">Phone *</label>
+    <input id="contact" name="contact" type="tel" required 
+           class="w-full h-11 rounded-lg border border-slate-300 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+  </div>
+
+  <!-- Email -->
+  <div>
+    <label for="email" class="block text-sm font-medium text-slate-700 mb-1">Email *</label>
+    <input id="email" name="email" type="email" required 
+           class="w-full h-11 rounded-lg border border-slate-300 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+  </div>
+
+  <!-- Emergency Contact -->
+  <div>
+    <label for="emergency" class="block text-sm font-medium text-slate-700 mb-1">Emergency Contact's number *</label>
+    <input id="emergency" name="emergency" type="tel" required 
+           class="w-full h-11 rounded-lg border border-slate-300 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+  </div>
+
+  <!-- Club -->
+  <div>
+    <label for="club" class="block text-sm font-medium text-slate-700 mb-1">Club (if any)</label>
+    <input id="club" name="club" type="text" 
+           class="w-full h-11 rounded-lg border border-slate-300 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+  </div>
+
+  <!-- T-shirt size -->
+  <div>
+    <label for="tshirt_size" class="block text-sm font-medium text-slate-700 mb-1">T-shirt size *</label>
+    <select id="tshirt_size" name="tshirt_size" required 
+            class="w-full h-11 rounded-lg border border-slate-300 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+      <option value="" selected disabled>Select…</option>
+      <option value="xs">XS</option><option value="s">S</option>
+      <option value="m">M</option><option value="l">L</option>
+      <option value="xl">XL</option><option value="xxl">XXL</option>
+    </select>
+  </div>
+
+  <!-- Dietary -->
+  <div>
+    <label for="dietary" class="block text-sm font-medium text-slate-700 mb-1">Do you have any dietary restrictions? *</label>
+    <textarea id="dietary" name="dietary" required rows="3" 
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+  </div>
+
+  <!-- Medications -->
+  <div>
+    <label for="medications" class="block text-sm font-medium text-slate-700 mb-1">Current medications</label>
+    <textarea id="medications" name="medications" rows="3" 
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+  </div>
+
+  <!-- Age category -->
+<div>
+  <label for="age_category" class="block text-sm font-medium text-slate-700 mb-1">Age category *</label>
+  <select id="age_category" name="age_category" required
+          class="w-full h-11 rounded-lg border border-slate-300 px-3 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+    <option value="" selected disabled>Select…</option>
+    <option value="15-17">15–17</option>
+    <option value="18-24">18–24</option>
+    <option value="25-34">25–34</option>
+    <option value="35-44">35–44</option>
+    <option value="45-54">45–54</option>
+    <option value="55-64">55–64</option>
+    <option value="65+">65+</option>
+  </select>
+</div>
+
+  <!-- Terms -->
+  <div class="md:col-span-2">
+    <label for="terms" class="block text-sm font-medium text-slate-700 mb-2">Terms & Conditions *</label>
+    <div class="inline-flex items-start gap-3 text-sm text-slate-700">
+      <input id="terms" name="terms" type="checkbox" required 
+             class="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+      <span>I agree to The Ridge Challenge Terms and Conditions</span>
+    </div>
+  </div>
+
+</form>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="flex items-center justify-end gap-3 px-6 py-5 border-t border-slate-200">
+      <button class="h-11 px-5 rounded-full bg-slate-100 text-slate-800 hover:bg-slate-200"
+              data-attendee-close>Cancel</button>
+     <button
+  id="attendeeSubmit"
+  type="button"
+  class="h-11 px-6 rounded-full bg-emerald-600 text-white font-semibold hover:bg-emerald-700 inline-flex items-center justify-center">
+  Go to Payment
+</button>
+    </div>
+  </div>
+</div>
+
+
+  <footer>
+     <script>
+document.getElementById("attendeeSubmit").addEventListener("click", async (e) => {
+  e.preventDefault();
+
+  const form = document.getElementById("attendeeForm");
+  const formData = Object.fromEntries(new FormData(form));
+
+  // Add any extra fixed values required by your backend schema
+  formData.event = document.getElementById("attendeeTicketName").innerText; 
+  formData.status = "pending";
+  formData.terms = document.getElementById("terms").checked;
+
+  try {
+    const res = await fetch("http://127.0.0.1:5501/register/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData)
+    });
+
+    if (!res.ok) throw new Error("Registration failed");
+    const data = await res.json();
+    alert("✅ Registration successful!");
+    window.location.href = "payment.html";
+  } catch (err) {
+    console.error(err);
+    alert("❌ Something went wrong while submitting your registration.");
+  }
+});
+</script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</footer>
+</body>
+</html>

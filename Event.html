@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Events | The Ridge Challenge Run 2025 </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: Inter, ui-sans-serif, system-ui; }
+    .date-badge { box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+    .card { box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+    .card:hover { box-shadow: 0 16px 36px rgba(0,0,0,.12); }
+
+    
+
+  </style>
+
+  
+  <link rel="icon" type="images/png" sizes="32x32" href="images/ridge.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/ridge.png">
+
+</head>
+<body class="bg-white text-gray-900">
+
+  <!-- Header -->
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <!-- Left: Logo -->
+   <a href="index.html" class="flex items-center gap-3 shrink-0">
+  <img 
+    src="images/the ridge.png" 
+    class="h-12 w-16 md:h-32 md:w-36" 
+    alt="logo" style="margin-left: -4%;"
+  />
+</a>
+
+      <!-- Center: Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a class="text-gray-800 hover:text-black font-medium" href="index.html">Home</a>
+        <a class="text-gray-800 hover:text-black font-medium " href="pricing.html">Pricing</a>
+         <a class="text-gray-800 hover:text-black font-medium"
+   href="Event.html"
+   style="color:#ED3037;font-weight:700;">
+  Events
+</a>
+
+        <a class="text-gray-800 hover:text-black font-medium" href="#">Route Map</a>
+      </nav>
+
+
+            <!-- Phone + Social (md+) -->
+<div class="hidden lg:flex items-center gap-2 ml-2">
+  <!-- Phone -->
+       <a href="tel:+263784679659" class="flex items-center gap-2 text-[#ED3037] hover:text-[#2E3192]/80">
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2 5.5C2 4.12 3.12 3 4.5 3h2.1c.66 0 1.25.42 1.45 1.04l1.05 3.16a1.5 1.5 0 01-.39 1.54l-1.1 1.1a15.05 15.05 0 006.6 6.6l1.1-1.1a1.5 1.5 0 011.54-.39l3.16 1.05c.62.2 1.04.79 1.04 1.45v2.1c0 1.38-1.12 2.5-2.5 2.5h-.5C9.82 21 3 14.18 3 5.5v0z"/>
+    </svg>
+    <span class="text-sm font-medium whitespace-nowrap">+263 784 679 9659</span>
+  </a>
+
+  <!-- Facebook -->
+  <a href="#" class="h-8 w-8 flex items-center justify-center" aria-label="Facebook">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M22 12c0-5.522-4.478-10-10-10S2 6.478 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54v-2.89h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.875h2.773l-.443 2.89h-2.33v6.987C18.343 21.128 22 16.991 22 12"/>
+    </svg>
+  </a>
+
+  
+</div>
+
+        <!-- Mobile menu button -->
+        <button id="mobileMenuBtn" class="md:hidden ml-1 h-10 w-10 inline-flex items-center justify-center" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile dropdown menu -->
+<!-- Backdrop (keep this once in the page) -->
+<div id="backdrop"
+     class="fixed inset-0 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"
+     aria-hidden="true"></div>
+
+<!-- RIGHT off-canvas mobile menu -->
+<div id="mobileMenu"
+     class="fixed inset-y-0 right-0 z-[60] w-80 max-w-[85%]
+            bg-white border-l border-gray-200 shadow-xl
+            transform translate-x-full transition-transform duration-300
+            md:hidden hidden">
+
+  <!-- Top bar with close -->
+  <div class="h-14 flex items-center justify-end px-3 border-b border-gray-100">
+    <button id="mobileMenuClose"
+            class="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-gray-100"
+            aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Scrollable content -->
+  <div class="h-[calc(100vh-3.5rem)] overflow-y-auto">
+
+    <!-- Search (on white, rounded green like the image) -->
+    <div class="px-4 pt-3 pb-2 bg-white ">
+      <div class="flex items-center gap-2 bg-white rounded-xl border-2 border-green-300 px-3 py-2">
+        <input type="text" placeholder="Search..." class="flex-1 outline-none text-sm placeholder-gray-500">
+        <button class="shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.3-4.3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu list (white background, separators like screenshot) -->
+    <nav class="mt-1 bg-white text-gray-900">
+      <a href="./index.html"     class="block px-4 py-3 border-t border-gray-200">Home</a>
+      <a href="./pricing.html"   class="block px-4 py-3 border-t border-gray-200">Pricing</a>
+      <a href="/Event.html"      class="block px-4 py-3 border-t border-gray-200">Register</a>
+      <a href="./route-map.html" class="block px-4 py-3 border-t border-gray-200">Route Map</a>
+     
+    </nav>
+
+    <!-- Footer bits -->
+    <div class="px-4 py-4 border-t border-gray-200 bg-white">
+         <a href="tel:+263784679659" class="flex items-center gap-2 text-[#ED3037] hover:text-[#2E3192]/80">
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2 5.5C2 4.12 3.12 3 4.5 3h2.1c.66 0 1.25.42 1.45 1.04l1.05 3.16a1.5 1.5 0 01-.39 1.54l-1.1 1.1a15.05 15.05 0 006.6 6.6l1.1-1.1a1.5 1.5 0 011.54-.39l3.16 1.05c.62.2 1.04.79 1.04 1.45v2.1c0 1.38-1.12 2.5-2.5 2.5h-.5C9.82 21 3 14.18 3 5.5v0z"/>
+    </svg>
+    <span class="text-sm font-medium whitespace-nowrap">+263 784 679 9659</span>
+  </a>
+
+      <div class="mt-3 flex items-center gap-3">
+        <a href="#" aria-label="Facebook" class="h-8 w-8 flex items-center justify-center rounded-full border border-gray-300">f</a>
+       
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</header>
+  <!-- Main -->
+  <!-- Main -->
+<main class="w-full px-[4%] py-6 md:py-10 bg-gray-50">
+  <!-- Page Title + Search -->
+  <div class="flex items-center justify-between gap-3 flex-wrap">
+    <h1 class="text-2xl md:text-3xl font-bold">Races</h1>
+    <div class="relative w-full sm:w-80">
+      <input
+        type="text"
+        placeholder="Search an event.."
+        class="w-full rounded-xl border border-gray-300 pl-4 pr-10 h-11 focus:outline-none focus:ring-4 focus:ring-green-100"
+      />
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        class="h-5 w-5 absolute right-3 top-1/2 -translate-y-1/2 text-gray-500"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21l-4.3-4.3" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- Cards Grid -->
+  <section class="mt-6 grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-4">
+    <!-- Card 1 -->
+    <a href="5-km.html" class="block">
+      <article  class="max-w-xs mx-auto overflow-hidden rounded-2xl bg-white hover:shadow-lg transition">
+        <div class="relative aspect-[4/3]">
+          <img class="w-full h-full object-cover" src="images/5km.jpg" alt="3km" />
+          <div
+            class="absolute top-3 right-3 bg-white rounded-full h-14 w-14 md:h-16 md:w-16 flex flex-col items-center justify-center text-[10px] md:text-xs font-semibold"
+          >
+            <span>Dec</span>
+            <span class="text-base md:text-lg">13</span>
+          </div>
+        </div>
+        <div class="p-4 md:p-5">
+          <h3 class="text-xl md:text-2xl font-semibold">5km</h3>
+          <p class="text-gray-600 mt-1 text-sm md:text-base">Relaxed fun run for beginners, kids, and families to enjoy The Ridge together.
+</p>
+        </div>
+      </article>
+    </a>
+
+    <!-- Card 2 -->
+    <a href="10-km.html" class="block">
+      <article  class="max-w-xs mx-auto overflow-hidden rounded-2xl bg-white hover:shadow-lg transition">
+        <div class="relative aspect-[4/3]">
+          <img class="w-full h-full object-cover" src="images/10-km (2).jpg" alt="5km" />
+          <div
+            class="absolute top-3 right-3 bg-white rounded-full h-14 w-14 md:h-16 md:w-16 flex flex-col items-center justify-center text-[10px] md:text-xs font-semibold"
+          >
+            <span>Dec</span>
+            <span class="text-base md:text-lg">12</span>
+          </div>
+        </div>
+        <div class="p-4 md:p-5">
+          <h3 class="text-xl md:text-2xl font-semibold">10km</h3>
+          <p class="text-gray-600 mt-1 text-sm md:text-base"> A solid mid-distance challenge for fitness enthusiasts testing speed and stamina.
+        </div>
+      </article>
+    </a>
+
+    <!-- Card 3 -->
+    <a href="15-km.html" class="block">
+      <article  class="max-w-xs mx-auto overflow-hidden rounded-2xl bg-white hover:shadow-lg transition">
+        <div class="relative aspect-[4/3]">
+          <img class="w-full h-full object-cover" src="images/15km.jpg" alt="10km" />
+          <div
+            class="absolute top-3 right-3 bg-white rounded-full h-14 w-14 md:h-16 md:w-16 flex flex-col items-center justify-center text-[10px] md:text-xs font-semibold"
+          >
+            <span>Dec</span>
+            <span class="text-base md:text-lg">12</span>
+          </div>
+        </div>
+        <div class="p-4 md:p-5">
+          <h3 class="text-xl md:text-2xl font-semibold">15km</h3>
+          <p class="text-gray-600 mt-1 text-sm md:text-base">  Designed for committed runners ready to push harder over a longer route.
+</p>
+        </div>
+      </article>
+    </a>
+
+        <!-- Card 4 -->
+    <a href="42-km.html" class="block">
+      <article  class="max-w-xs mx-auto overflow-hidden rounded-2xl bg-white hover:shadow-lg transition">
+        <div class="relative aspect-[4/3]">
+          <img class="w-full h-full object-cover" src="images/42km.jpg" alt="10km" />
+          <div
+            class="absolute top-3 right-3 bg-white rounded-full h-14 w-14 md:h-16 md:w-16 flex flex-col items-center justify-center text-[10px] md:text-xs font-semibold"
+          >
+            <span>Dec</span>
+            <span class="text-base md:text-lg">13</span>
+          </div>
+        </div>
+        <div class="p-4 md:p-5">
+          <h3 class="text-xl md:text-2xl font-semibold">21Km</h3>
+          <p class="text-gray-600 mt-1 text-sm md:text-base">  The ultimate full marathon for seasoned athletes aiming to conquer The Ridge.
+</p>
+        </div>
+      </article>
+    </a>
+  </section>
+</main>
+
+
+<footer>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</footer>
+
+
+</body>
+</html>

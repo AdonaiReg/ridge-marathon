@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HOME | The Ridge Challenge Run </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+  
+     <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Slick CSS -->
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.css"/>
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick-theme.min.css"/>
+
+  <link rel="icon" type="images/png" sizes="32x32" href="images/ridge.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/ridge.png">
+
+</head>
+<body class="bg-white text-gray-900">
+
+
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-20">
+      <!-- Left: Logo -->
+   <a href="index.html" class="flex items-center gap-3 shrink-0">
+  <img 
+    src="images/the ridge.png" 
+    class="h-12 w-16 md:h-32 md:w-36" 
+    alt="logo" style="margin-left: -4%;"
+  />
+</a>
+
+      <!-- Center: Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8">
+            <a class="text-gray-800 hover:text-black font-medium"
+   href="index.html"
+   style="color:#ED3037;font-weight:700;">
+  Home
+</a>
+        <a class="text-gray-800 hover:text-black font-medium" href="pricing.html">Pricing</a>
+        <a class="text-gray-800 hover:text-black font-medium" href="Event.html">Events</a>
+        <a class="text-gray-800 hover:text-black font-medium" href="#">Route Map</a>
+      </nav>
+
+
+            <!-- Phone + Social (md+) -->
+<div class="hidden lg:flex items-center gap-2 ml-2">
+  <!-- Phone -->
+       <a href="tel:+263784679659" class="flex items-center gap-2 text-[#ED3037] hover:text-[#2E3192]/80">
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2 5.5C2 4.12 3.12 3 4.5 3h2.1c.66 0 1.25.42 1.45 1.04l1.05 3.16a1.5 1.5 0 01-.39 1.54l-1.1 1.1a15.05 15.05 0 006.6 6.6l1.1-1.1a1.5 1.5 0 011.54-.39l3.16 1.05c.62.2 1.04.79 1.04 1.45v2.1c0 1.38-1.12 2.5-2.5 2.5h-.5C9.82 21 3 14.18 3 5.5v0z"/>
+    </svg>
+    <span class="text-sm font-medium whitespace-nowrap">+263 784 679 9659</span>
+  </a>
+
+  <!-- Facebook -->
+  <a href="#" class="h-8 w-8 flex items-center justify-center" aria-label="Facebook">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M22 12c0-5.522-4.478-10-10-10S2 6.478 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54v-2.89h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562v1.875h2.773l-.443 2.89h-2.33v6.987C18.343 21.128 22 16.991 22 12"/>
+    </svg>
+  </a>
+
+  
+</div>
+
+        <!-- Mobile menu button -->
+        <button id="mobileMenuBtn" class="md:hidden ml-1 h-10 w-10 inline-flex items-center justify-center" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile dropdown menu -->
+<!-- Backdrop (keep this once in the page) -->
+<div id="backdrop"
+     class="fixed inset-0 bg-black/40 opacity-0 pointer-events-none transition-opacity duration-300 md:hidden"
+     aria-hidden="true"></div>
+
+<!-- RIGHT off-canvas mobile menu -->
+<div id="mobileMenu"
+     class="fixed inset-y-0 right-0 z-[60] w-80 max-w-[85%]
+            bg-white border-l border-gray-200 shadow-xl
+            transform translate-x-full transition-transform duration-300
+            md:hidden hidden">
+
+  <!-- Top bar with close -->
+  <div class="h-14 flex items-center justify-end px-3 border-b border-gray-100">
+    <button id="mobileMenuClose"
+            class="h-10 w-10 inline-flex items-center justify-center rounded-full hover:bg-gray-100"
+            aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Scrollable content -->
+  <div class="h-[calc(100vh-3.5rem)] overflow-y-auto">
+
+    <!-- Search (on white, rounded green like the image) -->
+    <div class="px-4 pt-3 pb-2 bg-white ">
+      <div class="flex items-center gap-2 bg-white rounded-xl border-2 border-green-300 px-3 py-2">
+        <input type="text" placeholder="Search..." class="flex-1 outline-none text-sm placeholder-gray-500">
+        <button class="shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M21 21l-4.3-4.3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu list (white background, separators like screenshot) -->
+    <nav class="mt-1 bg-white text-gray-900">
+      <a href="./index.html"     class="block px-4 py-3 border-t border-gray-200">Home</a>
+      <a href="./pricing.html"   class="block px-4 py-3 border-t border-gray-200">Pricing</a>
+      <a href="/Event.html"      class="block px-4 py-3 border-t border-gray-200">Events</a>
+      <a href="./route-map.html" class="block px-4 py-3 border-t border-gray-200">Route Map</a>
+     
+    </nav>
+
+    <!-- Footer bits -->
+    <div class="px-4 py-4 border-t border-gray-200 bg-white">
+        <a href="tel:+263784679659" class="flex items-center gap-2 text-[#ED3037] hover:text-[#2E3192]/80">
+
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2 5.5C2 4.12 3.12 3 4.5 3h2.1c.66 0 1.25.42 1.45 1.04l1.05 3.16a1.5 1.5 0 01-.39 1.54l-1.1 1.1a15.05 15.05 0 006.6 6.6l1.1-1.1a1.5 1.5 0 011.54-.39l3.16 1.05c.62.2 1.04.79 1.04 1.45v2.1c0 1.38-1.12 2.5-2.5 2.5h-.5C9.82 21 3 14.18 3 5.5v0z"/>
+    </svg>
+    <span class="text-sm font-medium whitespace-nowrap">+263 784 679 9659</span>
+  </a>
+      <div class="mt-3 flex items-center gap-3">
+        <a href="#" aria-label="Facebook" class="h-8 w-8 flex items-center justify-center rounded-full border border-gray-300">f</a>
+       
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</header>
+
+  <!-- Hero -->
+  <section class="star-bg relative" style="background: sr;">
+    <div class="max-w-7xl mx-auto px-4 lg:px-24 py-16 md:py-16">
+      <div class="grid md:grid-cols-2 items-center gap-20 pt-12">
+        <div class="text-white">
+          <p class=" mt-5  uppercase tracking-widest text-white/100 text-xs md:text-sm"> 19 October 2025, Harare, Zimbabwe</p>
+          <h1 class="mt-2 text-2xl md:text-5xl font-extrabold leading-tight">The Ridge Challenge<br/> 2025</h1>
+
+     <!-- Countdown Pills -->
+<div class="mt-6 flex flex-wrap gap-3">
+  <div class="count-pill bg-red-500 rounded-xl px-4 py-3 text-center">
+    <div id="days" class="text-2xl font-extrabold">00</div>
+    <div class="text-xs uppercase">Days</div>
+  </div>
+  <div class="count-pill bg-cyan-500 rounded-xl px-4 py-3 text-center">
+    <div id="hours" class="text-2xl font-extrabold">00</div>
+    <div class="text-xs uppercase">Hours</div>
+  </div>
+  <div class="count-pill bg-amber-400 rounded-xl px-4 py-3 text-center">
+    <div id="minutes" class="text-2xl font-extrabold">00</div>
+    <div class="text-xs uppercase">Minutes</div>
+  </div>
+  <div class="count-pill bg-violet-600 rounded-xl px-4 py-3 text-center">
+    <div id="seconds" class="text-2xl font-extrabold">00</div>
+    <div class="text-xs uppercase">Seconds</div>
+  </div>
+</div>
+
+         <a href="Event.html"
+   class="mt-8 inline-flex items-center gap-2 px-6 h-12 rounded-md font-semibold hover:brightness-95"
+   style="background-color: #2E3192; color: white;">
+   Register Now
+</a>
+
+        </div>
+
+        <div class="relative">
+       
+          <!-- floating shapes -->
+          <svg class="absolute -z-0 -top-6 -left-6 h-20 w-20 opacity-80" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="50" fill="url(#g)"/><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#6b4bff"/><stop offset="100%" stop-color="#f43f5e"/></linearGradient></defs></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <!-- About -->
+<section class="relative bg-white" aria-labelledby="about-heading">
+  <div class="max-w-7xl mx-auto px-4 lg:px-8 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+    <!-- Image + blob -->
+   <div class="hero-media"  >
+  <div class="hero-media-bg"></div>
+
+  <img
+    src="images/abt.jpg"
+    alt="Attendees networking at a tech meetup"
+    class="hero-image"
+    loading="lazy"
+    decoding="async" />
+</div>
+
+    <!-- Copy -->
+  <div class="w-full max-w-2xl">
+
+  <h3
+    id="about-heading"
+    class="mt-2 text-2xl md:text-3xl font-semibold text-slate-900 leading-tight tracking-tight"
+  >
+    Welcome to The Ridge Challenge Run 2025
+  </h3>
+
+  <p class="mt-3 text-slate-600 leading-relaxed">
+    Join The Ridge Challenge 2025 on 19 October 2025 in Harare a fun, laid-back run with good vibes,
+    great company, and unforgettable moments.
+  </p>
+
+  <!-- Info Cards -->
+  <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <!-- Venue -->
+    <div class="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <svg class="mt-0.5 h-5 w-5 text-pink-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/>
+      </svg>
+      <div class="min-w-0">
+        <div class="text-xs uppercase tracking-wider text-slate-500">Venue</div>
+        <div class="font-semibold text-slate-900">Harare, Zimbabwe</div>
+      </div>
+    </div>
+
+    <!-- Date -->
+    <div class="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <svg class="mt-0.5 h-5 w-5 text-violet-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 7v5l3 2"></path>
+      </svg>
+      <div class="min-w-0">
+        <div class="text-xs uppercase tracking-wider text-slate-500">Date</div>
+        <div class="font-semibold text-slate-900">
+          <time datetime="2025-10-19T06:00">19 October, 2025 — 06:00</time>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cause -->
+    <div class="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <svg class="mt-0.5 h-5 w-5 text-rose-600 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.65-7 10-7 10Z"/>
+      </svg>
+      <div class="min-w-0">
+        <div class="text-xs uppercase tracking-wider text-slate-500">Cause</div>
+        <p class="font-semibold text-slate-900 leading-snug">
+          Fun community challenge run for all fitness levels
+        </p>
+      </div>
+    </div>
+
+    <!-- Goal -->
+    <div class="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <svg class="mt-0.5 h-5 w-5 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 22V4"></path>
+        <path d="M4 4h12l-2 3 2 3H4"></path>
+      </svg>
+      <div class="min-w-0">
+        <div class="text-xs uppercase tracking-wider text-slate-500">Goal</div>
+        <p class="font-semibold text-slate-900 leading-snug">
+          Have fun, conquer The Ridge, and create unforgettable memories with friends and family
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<section class="bg-[#fff] flex justify-center items-center py-4 px-12" style="margin-top: -3%;">
+  <div class="bg-[#fff] max-w-5xl w-full rounded-md shadow-md text-center p-10">
+    <!-- Heading -->
+   
+    <h1 class="text-1xl md:text-2xl font-semibold text-gray-900 mb-4">
+      Unveiling Our Identity,<br /> Vision and Values
+    </h1>
+  
+
+   
+
+    <!-- Vision and Mission -->
+   <div class="flex flex-col md:flex-row justify-between gap-8 text-left">
+  <!-- Vision -->
+  <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 flex-1">
+    <h3 class="text-[#ED3037] text-lg font-semibold mb-2 flex items-center gap-2">
+      <span>🌿</span> Vision
+    </h3>
+    <p class="mt-3 text-slate-600">
+      A Zimbabwe where every child, regardless of circumstance, enjoys equal access to quality education and opportunity.
+    </p>
+  </div>
+
+  <!-- Mission -->
+  <div class="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-100 flex-1">
+    <h3 class="text-[#ED3037] text-lg font-semibold mb-2 flex items-center gap-2">
+      <span>🚀</span> Mission
+    </h3>
+    <p class="mt-3 text-slate-600">
+      To mobilize communities and partners to improve the lives of children through education, nutrition, and empowerment.
+    </p>
+  </div>
+</div>
+
+
+   
+  </div>
+</section>
+
+
+<div class="container">
+    <h2 class="text-1xl md:text-2xl font-semibold text-gray-900 mb-4">Our Partners</h2>
+
+    <section class="customer-logos slider  pt-6">
+      <div class="slide"><img src="images/sponsors/naaz (1).png" alt="Twitter Logo"></div>
+      <div class="slide"><img src="images/sponsors/5brands.png" alt="Microsoft Logo"></div>
+      <div class="slide"><img src="images/sponsors/terri.png" alt="Google Logo"></div>
+      <div class="slide"><img src="images/sponsors/botake.png" alt="Netflix Logo"></div>
+      <div class="slide"><img src="images/sponsors/vheneka (1).png" alt="Amazon Logo"></div>
+      <div class="slide"><img src="images/sponsors/rydale-ridge.png" alt="PayPal Logo"></div>
+
+    </section>
+  </div>
+
+
+<footer class="bg-slate-100 border-t border-slate-200">
+  <div class="mx-auto max-w-7xl px-4 py-4 sm:py-5">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <!-- Left -->
+      <p class="text-sm text-slate-600">
+        Copyright © The Ridge Challenge 2025
+      </p>
+
+      <!-- Right -->
+      <div class="flex items-center gap-2 sm:gap-3 text-sm text-slate-600">
+        <span>Powered by</span>
+        <a href="#" class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 shadow-sm ring-1 ring-slate-200 hover:shadow">
+          <img src="/images/terri.png" alt="odoo" class="h-5 w-auto">
+          <span class="font-medium text-slate-700">Terri Technologies</span>
+        </a>
+        <span>— The #1</span>
+        <a href="#" class="text-emerald-600 hover:underline"> Trusted Software Solution</a>
+      </div>
+    </div>
+  </div>
+   <script src="script.js"></script>
+</footer>
+
+
+
+  <!-- JS -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Countdown to 7 December 2025 00:00:00
+  const targetDate = new Date("Dec 7, 2025 00:00:00").getTime();
+  // if event is at 06:00:
+  // const targetDate = new Date("Dec 7, 2025 06:00:00").getTime();
+
+  const timer = setInterval(function () {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance < 0) {
+      clearInterval(timer);
+      document.getElementById("days").innerHTML = "00";
+      document.getElementById("hours").innerHTML = "00";
+      document.getElementById("minutes").innerHTML = "00";
+      document.getElementById("seconds").innerHTML = "00";
+      document.querySelector(".mt-6")?.insertAdjacentHTML(
+        "afterend",
+        "<p class='mt-4 text-lg font-bold text-green-600'>🎉 The event has started!</p>"
+      );
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").innerHTML = days.toString().padStart(2, "0");
+    document.getElementById("hours").innerHTML = hours.toString().padStart(2, "0");
+    document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, "0");
+    document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, "0");
+  }, 1000);
+
+  $(document).ready(function () {
+    $('.customer-logos').slick({
+      slidesToShow: 4,
+      slidesToScroll: 1,
+      autoplay: true,
+      autoplaySpeed: 1500,
+      arrows: false,
+      dots: false,
+      pauseOnHover: false,
+      responsive: [
+        { breakpoint: 992, settings: { slidesToShow: 4 } },
+        { breakpoint: 768, settings: { slidesToShow: 3 } },
+        { breakpoint: 576, settings: { slidesToShow: 2 } }
+      ]
+    });
+  });
+</script>
+
+
+</body>
+</html>
